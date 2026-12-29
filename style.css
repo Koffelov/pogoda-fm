@@ -60,6 +60,8 @@ input::placeholder{color:#71717c}
 .s2{width:2.7%;left:44%;top:9%;transform:rotate(-9deg)}
 .s3{width:2.8%;left:51.5%;bottom:23%;transform:rotate(-11deg)}
 .rays{width:5.9%;right:5.7%;top:31%}
+.host[data-frame=oh] + .rays{top:21%;right:6%}
+.art:has(.host:is([data-frame=facepalm],[data-frame=wings])) .s1{display:none}
 .live{position:absolute;right:1.75%;top:5.5%;background:#fffcf6;border:2px solid;border-radius:40px;gap:7px;padding:6px 12px;font-size:13px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
 .live i{width:10px;height:10px;border-radius:50%;background:#ff443e;box-shadow:0 0 0 0 #ff443e80;animation:live 2.4s infinite}
 .live.off i{animation:none;background:#96949d}
@@ -294,6 +296,14 @@ dialog h2{font-size:24px;letter-spacing:-.04em;max-width:90%}
  #temp.xlong{font-size:13.6cqw}
  .host{width:auto;height:60.5%;left:76%;right:auto;transform:translateX(-53%)}
  .rays{bottom:42%;right:1%}
+ .host[data-frame=clouds]{bottom:5%}
+ .host[data-frame=facepalm]{bottom:6%}
+ .host[data-frame=oh]{bottom:10.5%;left:71%}
+ .host[data-frame=smile]{bottom:8%;left:74%}
+ .host[data-frame=summer]{bottom:3%;left:74%}
+ .host[data-frame=wings]{bottom:1.5%}
+ .host:not([data-frame=original]) + .rays{display:none}
+ .stats{bottom:0;left:0;width:100%;border:0;border-top:var(--stroke);padding:14px 2%;border-radius:0;box-shadow:none}
  .quip.long-quote #quote{font-size:4cqw}
 }
 

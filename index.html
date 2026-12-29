@@ -10,6 +10,7 @@
   <link rel="preload" as="font" href="fonts/golos-ru.woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/golos-latin.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script defer src="hosts.js"></script>
   <script defer src="icons.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -54,8 +55,10 @@
         <svg class="spark s2" viewBox="0 0 44 44"><use href="#twinkle"/></svg>
         <svg class="spark s3" viewBox="0 0 44 44"><use href="#twinkle"/></svg>
         <svg viewBox="0 0 715 697" class="host">
-          <use href="#cut" stroke="white" fill="white" stroke-width="22" stroke-linejoin="round"/>
-          <image href="host.png" width="715" height="697" clip-path="url(#silhouette)"/>
+          <g visibility="hidden">
+            <use href="#cut" stroke="white" fill="white" stroke-width="22" stroke-linejoin="round"/>
+            <image width="715" height="697" clip-path="url(#silhouette)"/>
+          </g>
         </svg>
         <svg class="rays" viewBox="0 0 88 78" fill="none" stroke="#191a25" stroke-linecap="round" stroke-width="8">
           <path d="M8 32 22 6M31 46 69 20M43 69 80 64"/>
