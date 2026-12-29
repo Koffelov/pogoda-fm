@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9ef">
+  <title>Погода FM — прогноз на сегодня и неделю</title>
+  <meta name="description" content="Прогноз погоды с комментариями ведущего. Температура, ветер, осадки по часам и на семь дней в твоём городе.">
+  <link rel="icon" href="sun.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/golos-ru.woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/golos-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="cut" fill-rule="evenodd" clip-rule="evenodd" d="
+        M12 708 C22 680 45 651 80 607 L83 596 Q92 574 118 538 Q116 522 129 507 L131 483 Q136 476 154 464 Q172 434 203 424 Q218 414 236 413 Q268 390 307 390 L302 366 Q295 363 295 345 L289 341 L286 328 L278 313 L276 298 L271 295 L273 287 L266 279 L268 262 L265 255 L272 236 L269 230 L277 220 L277 211 L286 202 L282 201 Q298 187 310 184 Q329 166 351 164 L350 152 Q343 161 327 152 Q311 166 306 145 Q293 150 293 132 Q283 120 293 108 Q285 108 282 88 Q263 56 285 27 Q294 15 313 27 Q330 41 346 37 Q351 33 352 43 Q359 54 348 52 L337 64 L348 82 Q363 87 361 98 Q380 108 368 118 Q382 138 356 137 L355 152 L358 163 Q372 162 390 155 Q401 145 416 148 Q425 145 438 149 Q433 145 434 137 Q409 138 422 117 Q411 108 429 98 Q427 86 445 83 L453 67 Q473 21 498 22 Q520 18 526 50 Q532 77 544 84 L540 91 Q545 95 536 101 Q530 102 531 94 L514 92 L504 110 Q511 123 500 130 Q500 150 489 147 Q477 166 464 152 Q454 161 443 155 Q470 159 490 172 L487 168 Q508 180 514 200 L521 204 L522 211 Q537 230 538 245 L532 240 Q543 274 532 292 L538 286 L529 312 L531 322 L522 319 Q526 333 532 335 L518 331 Q507 363 493 377 Q484 384 478 380 L467 410 Q566 411 605 483 Q623 504 626 548 Q664 576 653 633 L709 708 Z
+        M296 55 C304 42 323 71 306 71 Q292 72 296 55 Z
+        M486 66 C487 40 507 53 504 70 Q500 78 486 70 Z"/>
+      <clipPath id="silhouette"><use href="#cut" clip-rule="evenodd"/></clipPath>
+      <path id="twinkle" d="M22 2Q25 19 42 22Q25 25 22 42Q19 25 2 22Q19 19 22 2Z" stroke="#181925" stroke-linejoin="round" stroke-width="3.3" fill="#ffda3a"/>
+    </defs>
+  </svg>
+  <header class="mast wrap">
+    <div class="brand"><img src="sun.svg" width="60" height="60" alt=""><span>Погода</span><em>FM</em></div>
+    <div class="search" id="searchBox">
+      <form class="field" role="search" id="searchForm" autocomplete="off">
+        <label for="query" data-icon="search"></label>
+        <input type="text" id="query" role="combobox" aria-controls="choices" aria-expanded="false" aria-autocomplete="list" aria-label="Поиск города" placeholder="Найти город" maxlength="80" spellcheck="false" enterkeyhint="search">
+        <button id="clear" type="button" aria-label="Очистить" data-icon="close" hidden></button>
+        <button id="locate" type="button" title="Определить моё местоположение" aria-label="Определить моё местоположение" data-icon="target"></button>
+      </form>
+      <div id="results" class="results" hidden>
+        <div id="caption" role="status"></div>
+        <div role="listbox" id="choices" aria-label="Города"></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="units" role="group" aria-label="Градусы">
+        <button id="c" aria-label="Цельсий" aria-pressed="true">°C</button>
+        <button id="f" aria-label="Фаренгейт" aria-pressed="false">°F</button>
+      </div>
+      <button class="share raised" title="Поделиться прогнозом" aria-label="Поделиться прогнозом" id="share" data-icon="share"></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="poster" id="poster" aria-label="Погода сейчас" aria-busy="true">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="art" aria-hidden="true">
+        <svg class="spark s1" viewBox="0 0 44 44"><use href="#twinkle"/></svg>
+        <svg class="spark s2" viewBox="0 0 44 44"><use href="#twinkle"/></svg>
+        <svg class="spark s3" viewBox="0 0 44 44"><use href="#twinkle"/></svg>
+        <svg viewBox="0 0 715 697" class="host">
+          <use href="#cut" stroke="white" fill="white" stroke-width="22" stroke-linejoin="round"/>
+          <image href="host.png" width="715" height="697" clip-path="url(#silhouette)"/>
+        </svg>
+        <svg class="rays" viewBox="0 0 88 78" fill="none" stroke="#191a25" stroke-linecap="round" stroke-width="8">
+          <path d="M8 32 22 6M31 46 69 20M43 69 80 64"/>
+        </svg>
+      </div>
+      <div class="live" id="live"><i></i><span>В эфире</span></div>
+      <div class="report">
+        <h1><button id="place" title="Выбрать город"><span data-icon="pin"></span><span id="city">Москва</span><span data-icon="down"></span></button></h1>
+        <div class="when" id="when">Загружаем прогноз…</div>
+        <div class="reading"><span id="temp">–°</span><span id="symbol"></span></div>
+        <div class="condition" id="condition"></div>
+        <div class="feels" id="feels"></div>
+      </div>
+      <dl class="stats">
+        <div><dt><span data-icon="wind"></span>Ветер</dt><dd id="wind">—</dd></div>
+        <div><dt><span data-icon="drop"></span>Влажность</dt><dd id="humidity">—</dd></div>
+        <div title="Вероятность осадков в текущий час"><dt><span data-icon="umbrella"></span>Осадки</dt><dd id="rain">—</dd></div>
+      </dl>
+      <button id="quip" class="quip" title="Другая реплика" aria-label="Другая реплика ведущего">
+        <span id="quote" aria-live="polite">Секунду, чат, смотрю в окно…</span>
+        <span class="shuffle" data-icon="shuffle"></span>
+      </button>
+    </section>
+    <div id="alert" role="alert" hidden><span></span><button id="retry">Повторить</button></div>
+    <section class="forecast" aria-label="Прогноз погоды">
+      <div class="bar">
+        <div class="switch" role="group" aria-label="Период прогноза">
+          <button aria-pressed="true" id="hours"><span data-icon="clock"></span>По часам</button>
+          <button aria-pressed="false" id="days"><span data-icon="calendar"></span>На 7 дней</button>
+        </div>
+        <div class="arrows">
+          <button class="raised" id="prev" aria-label="Раньше" data-icon="left" disabled></button>
+          <button class="raised" id="next" aria-label="Позже" data-icon="right" disabled></button>
+        </div>
+      </div>
+      <div class="strip" id="strip" aria-label="Следующие 24 часа"></div>
+    </section>
+    <noscript>Чтобы получать прогноз погоды, включите JavaScript в браузере.</noscript>
+  </main>
+  <footer class="wrap">
+    <span>Данные <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+    <button id="refresh" title="Обновить прогноз"><span data-icon="reload"></span><span id="stamp">Обновить</span></button>
+  </footer>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <button class="close" aria-label="Закрыть" data-icon="close" autofocus></button>
+    <h2 id="detailTitle"></h2>
+    <div id="breakdown"></div>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+</body>
+</html>
