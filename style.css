@@ -61,6 +61,8 @@ input::placeholder{color:#71717c}
 .s3{width:2.8%;left:51.5%;bottom:23%;transform:rotate(-11deg)}
 .rays{width:5.9%;right:5.7%;top:31%}
 .host[data-frame=oh] + .rays{top:21%;right:6%}
+.host:is([data-frame=wave],[data-frame=storm],[data-frame=berry],[data-frame=listen],[data-frame=pout],[data-frame=think]) + .rays{display:none}
+.art:has(.host:is([data-frame=wave],[data-frame=storm],[data-frame=berry],[data-frame=listen],[data-frame=think],[data-frame=tilt])) .s1{display:none}
 .art:has(.host:is([data-frame=facepalm],[data-frame=wings])) .s1{display:none}
 .live{position:absolute;right:1.75%;top:5.5%;background:#fffcf6;border:2px solid;border-radius:40px;gap:7px;padding:6px 12px;font-size:13px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
 .live i{width:10px;height:10px;border-radius:50%;background:#ff443e;box-shadow:0 0 0 0 #ff443e80;animation:live 2.4s infinite}
@@ -331,6 +333,24 @@ dialog h2{font-size:24px;letter-spacing:-.04em;max-width:90%}
  .rays{bottom:39%}
 }
 
+@media(min-width:761px){
+ .poster:has(.host:is([data-frame=berry],[data-frame=tilt],[data-frame=storm],[data-frame=wave],[data-frame=piggy],[data-frame=think],[data-frame=listen])) .quip{translate:-3.3cqw -2cqw}
+}
+@media(min-width:581px) and (max-width:760px){
+ .poster .quip{top:16%}
+ .host[data-frame=wave]{width:53%;right:3%}
+ .host:is([data-frame=side],[data-frame=piggy],[data-frame=stare],[data-frame=laugh]) + .rays{display:none}
+}
+@media(max-width:580px){
+ .host:is([data-frame=berry],[data-frame=tilt],[data-frame=piggy],[data-frame=think]){height:52%;bottom:10%;left:73%}
+ .host[data-frame=wave]{bottom:11%;left:71%;width:min(55cqw,60%);height:auto}
+ .host:is([data-frame=side],[data-frame=laugh],[data-frame=stare],[data-frame=focus]){bottom:4%;left:74%}
+ .host[data-frame=storm]{height:52%;bottom:11.5%;left:75%}
+ .host:is([data-frame=point],[data-frame=pout]){bottom:7%;left:74%}
+ .host[data-frame=listen]{bottom:10.5%;left:71%}
+ .poster:has(.host:is([data-frame=berry],[data-frame=piggy],[data-frame=storm],[data-frame=think],[data-frame=wave],[data-frame=tilt])) :is(.condition,.feels){max-width:47%}
+ .feels{font-size:clamp(12px,3.6cqw,17px);text-wrap:balance}
+}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
